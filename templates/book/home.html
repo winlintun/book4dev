@@ -6,176 +6,96 @@
 
 {% block content %}
 
-  	<!-- Hero  -->
-  	<div class="container col-xxl-8 px-4 py-5">
-	    <div class="row flex-lg-row-reverse align-items-center g-5 py-5">
-	      <div class="col-10 col-sm-8 col-lg-6">
-	        <img src="{% static 'img/cover.jpg' %}" class="d-block mx-lg-auto img-fluid" alt="Bootstrap Themes" width="700" height="500" loading="lazy">
-	      </div>
-	      <div class="col-lg-6">
-	        <h1 class="display-5 fw-bold lh-1 mb-3">Book4Developer <span class="h5 text-muted">(free e-books)</span></h1>
-	        <p class="lead">Developer တွေအတွက် အခမဲ့ e-book တွေကို <u>တစ်နေရာတည်းမှာ တစ်စုတစည်းတည်း</u> ရှိအောင်ဆိုပြီး ရည်ရွယ်ထားပါတယ်။ ကိုယ့်မှာ ရှိတဲ့ e-book တွေ upload တင်လို့ရမယ်၊ သူများတွေ တင်ထားတဲ့ e-book တွေကိုလည်း ကိုယ့် ကြိုက်နှက်သက်ရာ ရှာယူ ဒေါင်းလုပ် ဆွဲထားလို့ ရအောင်ဆိုပြီး ရေးသားထားတာပါ။ <u>upload တင်ရန် အကောင့်ဖွင့်ရန် လိုအပ်ပါသည်။</u></p>
-	        <div class="d-grid gap-2 d-md-flex justify-content-md-start mt-5">
-	        	{% if request.user.is_authenticated %}
-	        	<a href="{% url 'book:book_user_profile' request.user.id %}" class="btn btn-primary btn-lg px-4 me-md-2">Profile</a>
-	        	{% else %}
-	        	<a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg px-4 me-md-2">Register for Free</a>
-	        	<a href="{% url 'accounts:login' %}" class="btn btn-outline-secondary btn-lg px-4">Login</a>
-	        	{% endif %}
-	        </div>
+  	<!-- Hero — centered, full bleed -->
+  	<section class="hero--center">
+  	    <div class="container">
+  	      <span class="hero-kicker"><i class="fa-solid fa-book-open"></i> Free e-books for developers</span>
+  	      <h1>Book4Developer</h1>
+	      <p class="lead">Developer တွေအတွက် အခမဲ့ e-book တွေကို <u>တစ်နေရာတည်းမှာ တစ်စုတစည်းတည်း</u> ရှိအောင်ဆိုပြီး ရည်ရွယ်ထားပါတယ်။ ကိုယ့်မှာ ရှိတဲ့ e-book တွေ upload တင်လို့ရမယ်၊ သူများတွေ တင်ထားတဲ့ e-book တွေကိုလည်း ကိုယ့် ကြိုက်နှက်သက်ရာ ရှာယူ ဒေါင်းလုပ် ဆွဲထားလို့ ရအောင်ဆိုပြီး ရေးသားထားတာပါ။</p>
+	      <div class="hero-actions">
+	      	{% if request.user.is_authenticated %}
+	      	<a href="{% url 'book:book_user_profile' request.user.id %}" class="btn btn-amber btn-lg px-4">My Profile</a>
+	      	<a href="{% url 'book:explorer' %}" class="btn btn-ghost btn-lg px-4">Explore Books</a>
+	      	{% else %}
+	      	<a href="{% url 'accounts:register' %}" class="btn btn-amber btn-lg px-4">Register for Free</a>
+	      	<a href="{% url 'accounts:login' %}" class="btn btn-ghost btn-lg px-4">Login</a>
+	      	{% endif %}
 	      </div>
 	    </div>
-	</div>
-	<!-- end hero -->
-	<hr>
+  	</section>
+  	<!-- end hero -->
 
-	<!-- Card -->
+  	<div class="container px-4 py-5" id="custom-cards">
 
-	<div class="container px-4 py-5" id="custom-cards">
-		<div class="mb-5">
-	        <h3 class="text-muted mb-3">Tags:</h3>
-	        <ul class="list-inline">
-	        	<!-- {% for item, value in get_tags.items %}
-			    <li class="list-inline-item mb-2"><a href="{% url 'book:view_tags' item %}" class="btn {% cycle 'btn-primary' 'btn-secondary' 'btn-success' 'btn-danger' 'btn-warning' 'btn-info' 'btn-dark' %}">{{ item }}<span class="badge text-bg-secondary">{{ value }}</span></a></li>
-			    {% endfor %} -->
-
+		<!-- tags -->
+	    <div class="mb-5">
+	        <h3 class="text-small fw-semibold text-uppercase mb-3" style="letter-spacing:.12em; color: var(--b4d-muted);">Browse by tag</h3>
+	        <ul class="list-inline m-0">
 			    {% for item in get_tags %}
 			    <li class="list-inline-item mb-2">
 			    	{% if item.book_set.all.count != 0 %}
-			    		<a href="{% url 'book:view_tags' item.name %}" class="btn {% cycle 'btn-primary' 'btn-secondary' 'btn-success' 'btn-danger' 'btn-warning' 'btn-info' 'btn-dark' %}">{{ item.name }}
-			    			<span class="badge text-bg-secondary">{{ item.book_set.all.count }}</span>
+			    		<a href="{% url 'book:view_tags' item.name %}" class="b4d-tag">{{ item.name }}
+			    			<span class="b4d-tag__count num-tabular">{{ item.book_set.all.count }}</span>
 			    		</a>
 			    	{% endif %}
 			    </li>
 			    {% endfor %}
 			</ul>
-	    </div>	
-
-		<!-- top rating -->
-	    <h2 class="pb-2 border-bottom">Books</h2> 
-
-	    <div class="row content g-5">
-	    	{% for book in books %}	
-	    	<div class="col-12 col-md-6 col-lg-3">
-	    		<div class="card" style="width: ;">
-				    <img src="{{ book.cover.url }}" class="w-100 border-bottom" alt="{{ book.title }}">
-				    <div class="card-body">
-				        <h5 class="card-title mb-3">{{ book.title }}</h5>
-				        <p class="card-text">{{ book.description |truncatewords:"5" }}</p>
-				    </div>
-				    <div class="card-body">
-				    	<div class="d-flex justify-content-between">
-				    		<p><a class="link-success" href="{% url 'book:book_user_profile' book.user.id %}">{{ book.user }}</a></p>
-				    		<p><a class="btn btn-outline-primary" href="{% url 'book:book_detail' book.slug %}">View Book</a></p>
-				    	</div>
-				    	
-				    </div>
-				</div>
-	    	</div>
-	    	{% endfor %}
-
-	    	<!-- more post -->
-            <nav aria-label="Page navigation example">
-              <ul class="pagination justify-content-end">
-                <li class="page-item">
-                  <a class="page-link" href="{% url 'book:explorer' %}">More Books<span aria-hidden="true">  &raquo;</span></a>
-                </li>
-              </ul>
-            </nav>
-
 	    </div>
-	    <!-- top rating end -->
 
-	    <!-- Blog Posts -->
-	    <h2 class="pb-2 border-bottom mt-5">Blog Posts</h2>
+		<!-- books -->
+	    <div class="b4d-section-head">
+	    	<h2><i class="fa-solid fa-book"></i>Books</h2>
+	    	<a class="b4d-more" href="{% url 'book:explorer' %}">More Books &raquo;</a>
+	    </div>
 
-	    <div class="row content g-5">
-	    	{% for post in blogs %}
-	    	<div class="col-12 col-md-6 col-lg-3">
-	    		<div class="card" style="width: ;">
-				    <img src="{{ post.image.url }}" class="w-100 border-bottom" alt="{{ post.title }}">
-				    <div class="card-body">
-				        <h5 class="card-title">{{ post.title }}</h5>
-				        <p class="card-text">{{ post.body |truncatewords:"10" |safe }}</p>
+	    <div class="row g-4">
+	    	{% for book in books %}
+	    	<div class="col-12 col-sm-6 col-lg-3">
+	    		<div class="b4d-card">
+				    <img src="{{ book.cover.url }}" class="b4d-card__cover" alt="{{ book.title }}" loading="lazy">
+				    <div class="b4d-card__body">
+				        <h3 class="b4d-card__title">{{ book.title }}</h3>
+				        <p class="b4d-card__text">{{ book.description |truncatewords:"8" }}</p>
 				    </div>
-				    <div class="card-body text-center">
-				        <a class="btn btn-primary" href="{% url 'blog:detail' post.slug %}">Read more →</a>
+				    <div class="b4d-card__foot">
+			    		<a class="b4d-link" href="{% url 'book:book_user_profile' book.user.id %}"><i class="fa-solid fa-user-pen"></i> {{ book.user }}</a>
+			    		<a class="b4d-btn-outline" href="{% url 'book:book_detail' book.slug %}">View Book</a>
 				    </div>
 				</div>
 	    	</div>
 	    	{% endfor %}
+	    </div>
+	    <!-- books end -->
 
-	    	<!-- more post -->
-            <nav aria-label="Page navigation example">
-              <ul class="pagination justify-content-end">
-                <li class="page-item">
-                  <a class="page-link" href="{% url 'blog:posts' %}">More Posts<span aria-hidden="true">  &raquo;</span></a>
-                </li>
-              </ul>
-            </nav>
+	    <!-- blog posts -->
+	    <div class="b4d-section-head mt-5">
+	    	<h2><i class="fa-solid fa-pen-nib"></i>Blog Posts</h2>
+	    	<a class="b4d-more" href="{% url 'blog:posts' %}">More Posts &raquo;</a>
+	    </div>
 
+	    <div class="row g-4">
+	    	{% for post in blogs %}
+	    	<div class="col-12 col-sm-6 col-lg-3">
+	    		<div class="b4d-card">
+				    {% if post.image %}
+				    <img src="{{ post.image.url }}" class="b4d-card__cover" alt="{{ post.title }}" loading="lazy">
+				    {% else %}
+				    <div class="b4d-card__cover--fallback"><i class="fa-solid fa-pen-nib"></i></div>
+				    {% endif %}
+				    <div class="b4d-card__body">
+				        <h3 class="b4d-card__title">{{ post.title }}</h3>
+				        <p class="b4d-card__text">{{ post.body |truncatewords:"10" |safe }}</p>
+				    </div>
+				    <div class="b4d-card__foot">
+			    		<a class="b4d-link" href="{% url 'blog:detail' post.slug %}"><i class="fa-regular fa-clock"></i> {{ post.created_date|date }}</a>
+			    		<a class="b4d-btn-outline" href="{% url 'blog:detail' post.slug %}">Read more</a>
+				    </div>
+				</div>
+	    	</div>
+	    	{% endfor %}
 	    </div>
 	    <!-- blog end -->
-
-	    <!-- you may like -->
-	    <!-- <h2 class="pb-2 border-bottom mt-5">You May Like</h2> -->
-
-	    <!-- div class="row content g-5">
-	    		
-	    	<div class="col-12 col-md-6 col-lg-3">
-	    		<div class="card" style="width: ;">
-				    <img src="../photo/1.jpg" class="w-100 border-bottom" alt="...">
-				    <div class="card-body">
-				        <h5 class="card-title">Card title</h5>
-				        <p class="card-text">Here is some example text to make up the card's content. Replace it with your own text anytime.</p>
-				    </div>
-				    <div class="card-body">
-				        <a href="#" class="card-link">Card link</a>
-				        <a href="#" class="card-link">Another link</a>
-				    </div>
-				</div>
-	    	</div>
-	    	<div class="col-12 col-md-6 col-lg-3">
-	    		<div class="card" style="width: ;">
-				    <img src="../photo/1.jpg" class="w-100 border-bottom" alt="...">
-				    <div class="card-body">
-				        <h5 class="card-title">Card title</h5>
-				        <p class="card-text">Here is some example text to make up the card's content. Replace it with your own text anytime.</p>
-				    </div>
-				    <div class="card-body">
-				        <a href="#" class="card-link">Card link</a>
-				        <a href="#" class="card-link">Another link</a>
-				    </div>
-				</div>
-	    	</div>
-	    	<div class="col-12 col-md-6 col-lg-3">
-	    		<div class="card" style="width: ;">
-				    <img src="../photo/1.jpg" class="w-100 border-bottom" alt="...">
-				    <div class="card-body">
-				        <h5 class="card-title">Card title</h5>
-				        <p class="card-text">Here is some example text to make up the card's content. Replace it with your own text anytime.</p>
-				    </div>
-				    <div class="card-body">
-				        <a href="#" class="card-link">Card link</a>
-				        <a href="#" class="card-link">Another link</a>
-				    </div>
-				</div>
-	    	</div>
-	    	<div class="col-12 col-md-6 col-lg-3">
-	    		<div class="card" style="width: ;">
-				    <img src="../photo/1.jpg" class="w-100 border-bottom" alt="...">
-				    <div class="card-body">
-				        <h5 class="card-title">Card title</h5>
-				        <p class="card-text">Here is some example text to make up the card's content. Replace it with your own text anytime.</p>
-				    </div>
-				    <div class="card-body">
-				        <a href="#" class="card-link">Card link</a>
-				        <a href="#" class="card-link">Another link</a>
-				    </div>
-				</div>
-	    	</div>
-	    </div -->
-	    <!-- you may like end -->
 
 	</div>
 {% endblock %}
