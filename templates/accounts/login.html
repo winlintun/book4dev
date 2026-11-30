@@ -36,7 +36,7 @@
 	                                <button type="submit" class="btn btn-primary btn-block text-uppercase mb-2 rounded-pill shadow-sm">Login</button>
 	                                <hr>
 	                                <div class="text-center mt-2 mb-2">
-	                                	<a class="btn btn-primary btn-block" href="{% provider_login_url 'google' %}">Login with Google</a>
+	                                	{% get_providers as socialaccount_providers %}{% if socialaccount_providers %}<a class="btn btn-primary btn-block" href="{% provider_login_url 'google' %}">Login with Google</a>{% endif %}
 	                                </div>
 	                                <hr>
 	                                <div class="text-center d-flex justify-content-between mt-4"><p>Not a member? <a href="{% url 'accounts:register' %}" class="font-italic text-muted"> 

@@ -1,8 +1,13 @@
-asgiref==3.5.2
-cffi==1.15.1
-Django==3.2
-pycparser==2.21
-pytz==2022.4
-sqlparse==0.4.3
-django-ckeditor==6.5.1
-django-allauth
+# ---- Book4Dev — LTS environment (upgraded 2026-11) ----
+# Python 3.12 recommended (Django 5.2 LTS supports Python 3.10 - 3.13)
+#
+# Django 5.2 LTS -> security support until April 2028.
+# Django 3.2 / 4.2 LTS are end-of-life. django-allauth 64+ dropped Django 3.2.
+# djangorestframework 3.18 requires Django >= 5.2.
+
+Django==5.2.19
+djangorestframework==3.18.3
+django-allauth[socialaccount]==65.23.0
+django-ckeditor==6.7.4
+python-dotenv==1.2.4
+Pillow==13.0.0
